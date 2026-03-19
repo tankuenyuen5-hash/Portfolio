@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陳灌運 Tan Kuen Yuen | Video Editor & Content Creator</title>
+    <meta name="description" content="陳灌運 Tan Kuen Yuen — Video Editor & Content Creator based in Taiwan. Specialising in commercial, sports, and event videography. Script, shoot, edit.">
+    <meta property="og:title" content="陳灌運 Tan Kuen Yuen | Video Editor & Content Creator">
+    <meta property="og:description" content="Video Editor & Content Creator based in Taiwan. Specialising in commercial, sports, and event videography.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="profile.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="陳灌運 Tan Kuen Yuen | Video Editor & Content Creator">
+    <meta name="twitter:description" content="Video Editor & Content Creator based in Taiwan.">
+
+    <!-- Google Fonts: Inter for the clean, architectural look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans:['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            orange: '#FF5A1F',     // Vibrant Accent Orange
+                            dark: '#0A0A0A',       // Almost black for stark contrast
+                            gray: '#666666',       // Secondary text
+                            light: '#FAFAFA',      // Off-white background
+                            border: '#EAEAEA'      // Soft borders
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'shimmer': 'shimmer 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Light Theme Base */
+        body {
+            background-color: #FAFAFA;
+            color: #0A0A0A;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        ::selection {
+            background-color: rgba(255, 90, 31, 0.2);
+            color: #0A0A0A;
+        }
+
+        /* Custom Orange Cursor */
+        #cursor-glow {
+            position: fixed;
+            top: 0; left: 0;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(255, 90, 31, 0.08), transparent 60%);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            transition: width 0.3s, height 0.3s, background 0.3s;
+        }
+
+        /* Subtle Dark Grid on White */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+        }
+
+        /* Spotlight Cards - Light Mode */
+        .spotlight-card {
+            position: relative;
+            background: #FFFFFF;
+            border: 1px solid #EAEAEA;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.3s ease;
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+        
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 90, 31, 0.04), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .spotlight-card:hover {
+            transform: translateY(-5px);
+            border-color: #FF5A1F;
+            box-shadow: 0 12px 30px rgba(255, 90, 31, 0.08);
+        }
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Image hover reveal */
+        .img-wrapper img {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s ease;
+            filter: grayscale(100%) opacity(0.9);
+        }
+        .spotlight-card:hover .img-wrapper img {
+            transform: scale(1.05);
+            filter: grayscale(0%) opacity(1);
+        }
+
+        /* Orange Shimmer Button */
+        .btn-orange {
+            background: linear-gradient(110deg, #FF5A1F 45%, #FF7A45 55%, #FF5A1F);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+        .btn-orange:hover {
+            box-shadow: 0 8px 25px rgba(255, 90, 31, 0.3);
+            transform: scale(1.02);
+        }
+
+        /* Masonry Grid */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+
+        /* Hide Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAFAFA; }
+        ::-webkit-scrollbar-thumb { background: #EAEAEA; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #CCCCCC; }
+    </style>
+</head>
+<body class="relative antialiased">
+
+    <!-- Instagram Reel Modal -->
+    <div id="ig-modal" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center" style="display:none !important;" onclick="closeIgModal()">
+        <div class="relative mx-4" onclick="event.stopPropagation()">
+            <button onclick="closeIgModal()" class="absolute -top-10 right-0 text-white/70 hover:text-white font-bold text-sm flex items-center gap-2">
+                <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 stroke-current"><path d="M18 6L6 18M6 6l12 12" stroke-width="2.5" stroke-linecap="round"/></svg>
+                <span data-en="Close" data-zh="關閉">Close</span>
+            </button>
+            <div class="rounded-2xl overflow-hidden shadow-2xl" style="width:400px; height:710px;">
+                <iframe id="ig-iframe" src="" width="400" height="710" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div id="video-modal" class="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center" style="display:none !important;" onclick="closeVideoModal()">
+        <div class="relative w-full max-w-4xl mx-4" onclick="event.stopPropagation()">
+            <button onclick="closeVideoModal()" class="absolute -top-10 right-0 text-white/70 hover:text-white font-bold text-sm flex items-center gap-2">
+                <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 stroke-current"><path d="M18 6L6 18M6 6l12 12" stroke-width="2.5" stroke-linecap="round"/></svg>
+                <span data-en="Close" data-zh="關閉">Close</span>
+            </button>
+            <div class="aspect-video w-full rounded-2xl overflow-hidden shadow-2xl">
+                <iframe id="yt-iframe" src="" width="100%" height="100%" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor Glow -->
+    <div id="cursor-glow"></div>
+
+    <!-- Background Layers -->
+    <div class="fixed inset-0 z-[-2] bg-grid pointer-events-none"></div>
+    
+    <!-- Warm Ambient Light Fields / Orbs -->
+    <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-orange-200/40 rounded-full filter blur-[120px] animate-blob pointer-events-none z-[-1]"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-yellow-100/50 rounded-full filter blur-[120px] animate-blob animation-delay-2000 pointer-events-none z-[-1]"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-6 md:px-12 py-5 backdrop-blur-xl border-b border-brand-border bg-white/70">
+        <a href="#" class="text-xl font-black tracking-tighter text-brand-dark flex items-center gap-2">
+            <!-- Orange Icon -->
+            <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 stroke-current text-brand-orange">
+                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 8L16 12L12 16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 12H16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            TKY.
+        </a>
+        <div class="hidden md:flex gap-8 text-sm font-semibold text-brand-gray">
+            <a href="#work" class="hover:text-brand-orange transition-colors duration-200" data-en="Work" data-zh="作品">Work</a>
+            <a href="#about" class="hover:text-brand-orange transition-colors duration-200" data-en="About" data-zh="關於">About</a>
+            <a href="#contact" class="hover:text-brand-orange transition-colors duration-200" data-en="Bookings" data-zh="預約">Bookings</a>
+        </div>
+        <div class="flex items-center gap-3">
+            <!-- Language Toggle -->
+            <button id="lang-toggle" onclick="toggleLang()" class="px-4 py-2 text-xs font-black tracking-widest border border-brand-border rounded-full text-brand-gray hover:text-brand-orange hover:border-brand-orange transition-all duration-200 hidden md:block">
+                中文
+            </button>
+            <a href="#contact" class="px-5 py-2.5 text-sm font-bold text-white bg-brand-dark rounded-full hover:bg-brand-orange transition-all duration-300 hidden md:block shadow-md hover:shadow-lg" data-en="Let's Talk" data-zh="聯絡我">
+                Let's Talk
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex flex-col items-center justify-center px-6 text-center pt-24 z-10">
+        <!-- Orange Pill Badge -->
+        <div class="inline-block px-4 py-1.5 mb-8 text-xs font-bold tracking-widest text-brand-orange border border-brand-orange/20 rounded-full bg-orange-50 shadow-sm animate-float" data-en="AVAILABLE FOR PROJECTS" data-zh="接案中">
+            AVAILABLE FOR PROJECTS
+        </div>
+        
+        <!-- Massive High-Contrast Typography -->
+        <h1 class="text-6xl md:text-8xl lg:text-[7rem] font-black tracking-tighter mb-6 text-brand-dark leading-none">
+            Tan Kuen Yuen
+        </h1>
+        <p class="text-lg md:text-xl text-brand-gray max-w-2xl font-medium mb-12 leading-relaxed" data-en="Video Editor &amp; Content Creator. Translating light, motion, and emotion into high-performance visual assets." data-zh="影像剪輯師 &amp; 內容創作者。將光線、動態與情感轉化為高品質的視覺作品。">
+            Video Editor & Content Creator. <br class="hidden md:block">
+            Translating light, motion, and emotion into high-performance visual assets.
+        </p>
+        
+        <!-- Portrait -->
+        <div class="relative w-64 h-80 rounded-2xl border border-brand-border overflow-hidden group shadow-xl bg-gray-100">
+            <!-- Subtle gradient overlay to ensure text readability -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent z-10 pointer-events-none"></div>
+            
+            <!-- YOUR LOCAL IMAGE -->
+            <img src="profile.jpg" 
+                 alt="Tan Kuen Yuen Outdoor Videography" 
+                 class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700 object-center">
+                 
+            <div class="absolute bottom-5 left-5 z-20 text-left pointer-events-none">
+                <p class="text-base font-bold text-white tracking-wide">陳灌運</p>
+                <p class="text-xs text-white/80 font-medium uppercase tracking-wider mt-1">Video Editor</p>
+            </div>
+            <!-- Floating Orange Accent Dot -->
+            <div class="absolute top-4 right-4 w-3 h-3 bg-brand-orange rounded-full z-20 shadow-[0_0_10px_rgba(255,90,31,0.8)]"></div>
+        </div>
+    </section>
+
+    <!-- Masonry Gallery Section -->
+    <section id="work" class="py-24 px-6 md:px-12 max-w-[1400px] mx-auto z-10 relative">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+                <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-3 text-brand-dark" data-en="Selected Works" data-zh="精選作品">Selected Works</h2>
+                <p class="text-brand-gray font-medium" data-en="A curation of visual narratives." data-zh="影像敘事精選。">A curation of visual narratives.</p>
+            </div>
+            
+            <!-- Filters -->
+            <div class="flex flex-wrap gap-2 text-sm font-bold" id="filter-container">
+                <button class="filter-btn active px-5 py-2 rounded-full border border-brand-dark bg-brand-dark text-white transition-all shadow-md" data-filter="all" data-en="All" data-zh="全部">All</button>
+                <button class="filter-btn px-5 py-2 rounded-full border border-brand-border bg-white text-brand-gray hover:text-brand-dark hover:border-gray-300 transition-all shadow-sm" data-filter="commercial" data-en="Commercial" data-zh="商業">Commercial</button>
+                <button class="filter-btn px-5 py-2 rounded-full border border-brand-border bg-white text-brand-gray hover:text-brand-dark hover:border-gray-300 transition-all shadow-sm" data-filter="sports" data-en="Sports" data-zh="運動">Sports</button>
+                <button class="filter-btn px-5 py-2 rounded-full border border-brand-border bg-white text-brand-gray hover:text-brand-dark hover:border-gray-300 transition-all shadow-sm" data-filter="events" data-en="Events" data-zh="活動">Events</button>
+                <button class="filter-btn px-5 py-2 rounded-full border border-brand-border bg-white text-brand-gray hover:text-brand-dark hover:border-gray-300 transition-all shadow-sm" data-filter="short-video" data-en="Short Video" data-zh="短影音">短影音</button>
+            </div>
+        </div>
+
+        <!-- Grid -->
+        <div class="masonry-grid" id="gallery-grid">
+            <div class="spotlight-card gallery-item" data-category="commercial">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden h-64 bg-gray-100">
+                        <img src="screenshot_commercial.png" alt="Commercial" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-brand-dark shadow-sm">Commercial</div>
+                    </div>
+                </div>
+                <div class="p-5 z-10 relative pointer-events-none">
+                    <h3 class="text-xl font-bold text-brand-dark" data-en="Neon Drift - Automotive" data-zh="霓虹漂移 - 汽車">Neon Drift - Automotive</h3>
+                    <p class="text-sm font-medium text-brand-gray mt-1" data-en="Editor • Color Grading" data-zh="剪輯 • 調色">Editor • Color Grading</p>
+                </div>
+            </div>
+
+            <div class="spotlight-card gallery-item" data-category="sports">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden h-64 bg-gray-100">
+                        <img src="bball_1.jpg" alt="Basketball" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-brand-orange/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white shadow-sm" data-en="Sports" data-zh="運動">Sports</div>
+                    </div>
+                </div>
+                <div class="p-5 z-10 relative pointer-events-none">
+                    <h3 class="text-xl font-bold text-brand-dark" data-en="Basketball Tournament" data-zh="籃球賽事">Basketball Tournament</h3>
+                    <p class="text-sm font-medium text-brand-gray mt-1" data-en="Sports Photography" data-zh="運動攝影">Sports Photography</p>
+                </div>
+            </div>
+            <div class="spotlight-card gallery-item" data-category="sports"><div class="p-2 img-wrapper"><div class="relative rounded-xl overflow-hidden h-80 bg-gray-100"><img src="bball_2.jpg" alt="Basketball 2" class="w-full h-full object-cover"><div class="absolute top-4 left-4 px-3 py-1.5 bg-brand-orange/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white shadow-sm" data-en="Sports" data-zh="運動">Sports</div></div></div></div>
+            <div class="spotlight-card gallery-item" data-category="sports"><div class="p-2 img-wrapper"><div class="relative rounded-xl overflow-hidden h-72 bg-gray-100"><img src="bball_3.jpg" alt="Basketball 3" class="w-full h-full object-cover"><div class="absolute top-4 left-4 px-3 py-1.5 bg-brand-orange/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white shadow-sm" data-en="Sports" data-zh="運動">Sports</div></div></div></div>
+            <div class="spotlight-card gallery-item" data-category="sports"><div class="p-2 img-wrapper"><div class="relative rounded-xl overflow-hidden h-64 bg-gray-100"><img src="bball_4.jpg" alt="Basketball 4" class="w-full h-full object-cover"><div class="absolute top-4 left-4 px-3 py-1.5 bg-brand-orange/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white shadow-sm" data-en="Sports" data-zh="運動">Sports</div></div></div></div>
+            <div class="spotlight-card gallery-item" data-category="sports"><div class="p-2 img-wrapper"><div class="relative rounded-xl overflow-hidden h-80 bg-gray-100"><img src="bball_5.jpg" alt="Basketball 5" class="w-full h-full object-cover"><div class="absolute top-4 left-4 px-3 py-1.5 bg-brand-orange/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white shadow-sm" data-en="Sports" data-zh="運動">Sports</div></div></div></div>
+            <div class="spotlight-card gallery-item" data-category="sports"><div class="p-2 img-wrapper"><div class="relative rounded-xl overflow-hidden h-72 bg-gray-100"><img src="bball_6.jpg" alt="Basketball 6" class="w-full h-full object-cover"><div class="absolute top-4 left-4 px-3 py-1.5 bg-brand-orange/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white shadow-sm" data-en="Sports" data-zh="運動">Sports</div></div></div></div>
+            <div class="spotlight-card gallery-item" data-category="sports"><div class="p-2 img-wrapper"><div class="relative rounded-xl overflow-hidden h-64 bg-gray-100"><img src="bball_7.jpg" alt="Basketball 7" class="w-full h-full object-cover"><div class="absolute top-4 left-4 px-3 py-1.5 bg-brand-orange/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white shadow-sm" data-en="Sports" data-zh="運動">Sports</div></div></div></div>
+            <div class="spotlight-card gallery-item" data-category="sports"><div class="p-2 img-wrapper"><div class="relative rounded-xl overflow-hidden h-80 bg-gray-100"><img src="bball_8.jpg" alt="Basketball 8" class="w-full h-full object-cover"><div class="absolute top-4 left-4 px-3 py-1.5 bg-brand-orange/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white shadow-sm" data-en="Sports" data-zh="運動">Sports</div></div></div></div>
+            <div class="spotlight-card gallery-item" data-category="sports"><div class="p-2 img-wrapper"><div class="relative rounded-xl overflow-hidden h-72 bg-gray-100"><img src="bball_9.jpg" alt="Basketball 9" class="w-full h-full object-cover"><div class="absolute top-4 left-4 px-3 py-1.5 bg-brand-orange/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white shadow-sm" data-en="Sports" data-zh="運動">Sports</div></div></div></div>
+            <div class="spotlight-card gallery-item" data-category="sports"><div class="p-2 img-wrapper"><div class="relative rounded-xl overflow-hidden h-64 bg-gray-100"><img src="bball_10.jpg" alt="Basketball 10" class="w-full h-full object-cover"><div class="absolute top-4 left-4 px-3 py-1.5 bg-brand-orange/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white shadow-sm" data-en="Sports" data-zh="運動">Sports</div></div></div></div>
+
+            <div class="spotlight-card gallery-item" data-category="commercial">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden h-72 bg-gray-100">
+                        <img src="car_1.jpg" alt="Car Meetup" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-brand-dark shadow-sm" data-en="Commercial" data-zh="商業">Commercial</div>
+                    </div>
+                </div>
+                <div class="p-5 z-10 relative pointer-events-none">
+                    <h3 class="text-xl font-bold text-brand-dark" data-en="Car Meetup" data-zh="車聚活動">Car Meetup</h3>
+                    <p class="text-sm font-medium text-brand-gray mt-1" data-en="Event Coverage • Photography" data-zh="活動紀錄 • 攝影">Event Coverage • Photography</p>
+                </div>
+            </div>
+
+            <div class="spotlight-card gallery-item" data-category="commercial">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden h-80 bg-gray-100">
+                        <img src="car_2.jpg" alt="Car Meetup 2" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-brand-dark shadow-sm" data-en="Commercial" data-zh="商業">Commercial</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spotlight-card gallery-item" data-category="commercial">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden h-64 bg-gray-100">
+                        <img src="car_3.jpg" alt="Car Meetup 3" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-brand-dark shadow-sm" data-en="Commercial" data-zh="商業">Commercial</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spotlight-card gallery-item" data-category="commercial">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden h-72 bg-gray-100">
+                        <img src="car_4.jpg" alt="Car Meetup 4" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-brand-dark shadow-sm" data-en="Commercial" data-zh="商業">Commercial</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spotlight-card gallery-item" data-category="events">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden h-80 bg-gray-100">
+                        <img src="event_1220.jpg" alt="1220" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-brand-dark shadow-sm" data-en="Events" data-zh="活動">Events</div>
+                    </div>
+                </div>
+                <div class="p-5 z-10 relative pointer-events-none">
+                    <h3 class="text-xl font-bold text-brand-dark" data-en="1220 Record" data-zh="1220 活動紀錄">1220 Record</h3>
+                    <p class="text-sm font-medium text-brand-gray mt-1" data-en="Event Coverage" data-zh="活動紀錄">Event Coverage</p>
+                </div>
+            </div>
+
+            <div class="spotlight-card gallery-item cursor-pointer" data-category="commercial" onclick="openVideoModal('J3Os9ilwn-k')">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden h-72 bg-gray-100">
+                        <img src="https://img.youtube.com/vi/J3Os9ilwn-k/maxresdefault.jpg" alt="活動影片" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-brand-dark shadow-sm" data-en="Commercial" data-zh="商業">Commercial</div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center shadow-xl">
+                                <svg viewBox="0 0 24 24" class="w-7 h-7 fill-brand-orange ml-1"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 z-10 relative pointer-events-none">
+                    <h3 class="text-xl font-bold text-brand-dark">活動影片</h3>
+                    <p class="text-sm font-medium text-brand-gray mt-1" data-en="Content Filming & Editing" data-zh="內容拍攝與剪輯">內容拍攝與剪輯</p>
+                </div>
+            </div>
+
+            <div class="spotlight-card gallery-item cursor-pointer" data-category="commercial" onclick="openVideoModal('ao46yjWUh_E')">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden h-72 bg-gray-100">
+                        <img src="https://img.youtube.com/vi/ao46yjWUh_E/maxresdefault.jpg" alt="Podcast剪輯" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/90 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-brand-dark shadow-sm" data-en="Commercial" data-zh="商業">Commercial</div>
+                        <!-- Play Button -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center shadow-xl transition-transform duration-200 group-hover:scale-110">
+                                <svg viewBox="0 0 24 24" class="w-7 h-7 fill-brand-orange ml-1"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-5 z-10 relative pointer-events-none">
+                    <h3 class="text-xl font-bold text-brand-dark">Podcast剪輯</h3>
+                    <p class="text-sm font-medium text-brand-gray mt-1" data-en="Video Editing" data-zh="影片剪輯">Video Editing</p>
+                </div>
+            </div>
+
+            <div class="spotlight-card gallery-item cursor-pointer" data-category="short-video" onclick="openIgModal('DI_OtF-Pz6H')">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden bg-gray-100" style="height:280px; background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                            <svg class="w-10 h-10 text-white fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center border-2 border-white/60">
+                                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-white ml-1"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                            <p class="text-white/80 text-xs font-bold tracking-widest uppercase">Reels</p>
+                        </div>
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/20 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white" data-en="Short Video" data-zh="短影音">短影音</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spotlight-card gallery-item cursor-pointer" data-category="short-video" onclick="openIgModal('C9j93uwA8HX')">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden bg-gray-100" style="height:280px; background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                            <svg class="w-10 h-10 text-white fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center border-2 border-white/60">
+                                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-white ml-1"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                            <p class="text-white/80 text-xs font-bold tracking-widest uppercase">Reels</p>
+                        </div>
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/20 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white" data-en="Short Video" data-zh="短影音">短影音</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spotlight-card gallery-item cursor-pointer" data-category="short-video" onclick="openIgModal('C6thEn0x6Hi')">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden bg-gray-100" style="height:280px; background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                            <svg class="w-10 h-10 text-white fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center border-2 border-white/60">
+                                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-white ml-1"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                            <p class="text-white/80 text-xs font-bold tracking-widest uppercase">Reels</p>
+                        </div>
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/20 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white" data-en="Short Video" data-zh="短影音">短影音</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="spotlight-card gallery-item cursor-pointer" data-category="short-video" onclick="openIgModal('DP6FMe0kvTz')">
+                <div class="p-2 img-wrapper">
+                    <div class="relative rounded-xl overflow-hidden bg-gray-100" style="height:280px; background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                            <svg class="w-10 h-10 text-white fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center border-2 border-white/60">
+                                <svg viewBox="0 0 24 24" class="w-6 h-6 fill-white ml-1"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                            <p class="text-white/80 text-xs font-bold tracking-widest uppercase">Reels</p>
+                        </div>
+                        <div class="absolute top-4 left-4 px-3 py-1.5 bg-white/20 backdrop-blur-md rounded-full text-[10px] uppercase tracking-widest font-bold text-white" data-en="Short Video" data-zh="短影音">短影音</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 px-6 md:px-12 max-w-[1400px] mx-auto z-10 relative">
+        <div class="bg-white border border-brand-border rounded-[2rem] p-8 md:p-16 shadow-[0_4px_30px_rgba(0,0,0,0.03)] relative overflow-hidden">
+            <div class="absolute -top-32 -right-32 w-96 h-96 bg-brand-orange/5 rounded-full filter blur-[80px] pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10">
+                <!-- Image Side -->
+                <div class="relative group w-full max-w-lg mx-auto lg:max-w-none">
+                    <div class="absolute inset-0 bg-brand-orange translate-x-4 translate-y-4 rounded-2xl transition-transform duration-500 group-hover:translate-x-5 group-hover:translate-y-5 z-0"></div>
+                    <!-- Reuse your profile image here too -->
+                    <div class="relative rounded-2xl overflow-hidden border border-brand-border bg-gray-100 z-10 aspect-square md:aspect-[4/3] lg:aspect-square">
+                        <img src="profile.jpg" 
+                             alt="陳灌運 Video Editing Workspace" 
+                             class="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700">
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="flex flex-col justify-center">
+                    <div class="inline-flex items-center gap-3 mb-6">
+                        <span class="w-10 h-[3px] bg-brand-orange"></span>
+                        <h2 class="text-sm font-black tracking-widest uppercase text-brand-orange" data-en="About Me" data-zh="關於我">About Me</h2>
+                    </div>
+
+                    <h3 class="text-3xl md:text-4xl font-black tracking-tight mb-3 text-brand-dark leading-snug">
+                        陳灌運
+                    </h3>
+                    <p class="text-xl md:text-2xl font-bold text-brand-gray mb-8" data-en="Video Editor &amp; Content Creator" data-zh="影像剪輯師 &amp; 內容創作者">
+                        Video Editor & Content Creator
+                    </p>
+
+                    <div class="space-y-6 text-brand-gray font-medium leading-relaxed text-lg mb-10">
+                        <p data-en="With years of experience in video production and local community storytelling. From planning, cinematography to precise music editing, I excel at capturing the emotional temperature of the moment, transforming outdoor activities and cultural stories into high-quality visual works." data-zh="擁有多年影像製作與地方創生剪輯經驗。從企劃、運鏡到精準的音樂剪輯，我擅長捕捉現場的情緒溫度，將戶外活動與人文故事轉化為高品質的影像作品。">
+                            擁有多年影像製作與地方創生剪輯經驗。從企劃、運鏡到精準的音樂剪輯，我擅長捕捉現場的情緒溫度，將戶外活動與人文故事轉化為高品質的影像作品。
+                        </p>
+                        <p data-en="Currently based in Taiwan, offering one-stop video services including scripting, filming, and post-production." data-zh="目前於台灣接案中，提供腳本、拍攝、後期一站式影像服務。">
+                            目前於台灣接案中，提供腳本、拍攝、後期一站式影像服務。
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-8 pt-8 border-t border-brand-border/60">
+                        <div>
+                            <p class="text-xs font-black text-brand-gray uppercase tracking-widest mb-2" data-en="Location" data-zh="所在地">Location</p>
+                            <p class="text-xl font-bold text-brand-dark">Taiwan</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-black text-brand-gray uppercase tracking-widest mb-2" data-en="Capabilities" data-zh="專長">Capabilities</p>
+                            <p class="text-xl font-bold text-brand-dark" data-en="Script, Shoot, Edit" data-zh="腳本、拍攝、剪輯">Script, Shoot, Edit</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Booking Section -->
+    <footer id="contact" class="border-t border-brand-border bg-white pt-24 pb-12 mt-12 relative z-10">
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-12 mb-16 bg-gray-50 p-8 md:p-12 rounded-[2rem] border border-brand-border">
+                <div class="max-w-xl">
+                    <h2 class="text-4xl md:text-5xl font-black tracking-tight mb-4 text-brand-dark" data-en="Ready to capture the unseen?" data-zh="準備好捕捉看不見的瞬間了嗎？">Ready to capture the unseen?</h2>
+                    <p class="text-brand-gray font-medium text-lg" data-en="Whether it's an outdoor festival or a local cultural narrative, let's create something timeless." data-zh="無論是戶外音樂節還是地方文化故事，讓我們一起創作永恆的作品。">Whether it's an outdoor festival or a local cultural narrative, let's create something timeless.</p>
+                </div>
+                <a href="mailto:tankuenyuen5@gmail.com" class="btn-orange text-white px-8 py-5 rounded-full font-bold tracking-wide flex items-center gap-3 shadow-lg whitespace-nowrap" data-en="Start a Project" data-zh="開始合作">
+                    Start a Project
+                    <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 stroke-current">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+            
+            <div class="border-t border-brand-border pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-brand-gray font-medium text-sm">© 2026 Tan Kuen Yuen. All visual rights reserved.</p>
+                <div class="flex gap-8 font-bold text-brand-dark text-sm">
+                    <a href="https://www.instagram.com/kyuen.jpg" target="_blank" class="hover:text-brand-orange transition-colors">Instagram</a>
+                    <a href="https://www.linkedin.com/in/kuen-yuen-tan-29a395358" target="_blank" class="hover:text-brand-orange transition-colors">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        const cursorGlow = document.getElementById('cursor-glow');
+        let cursorX = window.innerWidth / 2;
+        let cursorY = window.innerHeight / 2;
+        
+        window.addEventListener('mousemove', (e) => {
+            cursorX = e.clientX;
+            cursorY = e.clientY;
+            document.documentElement.style.setProperty('--cursor-x', `${(cursorX / window.innerWidth) * 100}%`);
+            document.documentElement.style.setProperty('--cursor-y', `${(cursorY / window.innerHeight) * 100}%`);
+        });
+
+        const renderCursor = () => {
+            cursorGlow.style.transform = `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
+            requestAnimationFrame(renderCursor);
+        };
+        requestAnimationFrame(renderCursor);
+
+        const interactives = document.querySelectorAll('a, button, .spotlight-card, .group');
+        interactives.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorGlow.style.width = '150px';
+                cursorGlow.style.height = '150px';
+                cursorGlow.style.background = 'radial-gradient(circle, rgba(255, 90, 31, 0.15), transparent 70%)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorGlow.style.width = '400px';
+                cursorGlow.style.height = '400px';
+                cursorGlow.style.background = 'radial-gradient(circle, rgba(255, 90, 31, 0.08), transparent 60%)';
+            });
+        });
+
+        const cards = document.querySelectorAll('.spotlight-card');
+        document.getElementById('gallery-grid').addEventListener('mousemove', e => {
+            for(const card of cards) {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            }
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-brand-dark', 'text-white', 'border-brand-dark');
+                    b.classList.add('bg-white', 'text-brand-gray', 'border-brand-border');
+                });
+                btn.classList.add('bg-brand-dark', 'text-white', 'border-brand-dark');
+                btn.classList.remove('bg-white', 'text-brand-gray', 'border-brand-border');
+
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    const show = filter === 'all' || item.dataset.category === filter;
+                    item.style.display = show ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
+
+    <!-- Instagram Modal Logic -->
+    <script>
+        function openIgModal(shortcode) {
+            const modal = document.getElementById('ig-modal');
+            document.getElementById('ig-iframe').src = `https://www.instagram.com/reel/${shortcode}/embed/`;
+            modal.style.cssText = 'display:flex !important;';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeIgModal() {
+            const modal = document.getElementById('ig-modal');
+            modal.style.cssText = 'display:none !important;';
+            document.getElementById('ig-iframe').src = '';
+            document.body.style.overflow = '';
+        }
+    </script>
+
+    <!-- Video Modal Logic -->
+    <script>
+        function openVideoModal(videoId) {
+            const modal = document.getElementById('video-modal');
+            document.getElementById('yt-iframe').src = `https://www.youtube.com/embed/${videoId}?autoplay=1&t=5`;
+            modal.style.cssText = 'display:flex !important;';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeVideoModal() {
+            const modal = document.getElementById('video-modal');
+            modal.style.cssText = 'display:none !important;';
+            document.getElementById('yt-iframe').src = '';
+            document.body.style.overflow = '';
+        }
+    </script>
+
+    <!-- Language Toggle Logic -->
+    <script>
+        let currentLang = 'en';
+
+        function toggleLang() {
+            currentLang = currentLang === 'en' ? 'zh' : 'en';
+            const btn = document.getElementById('lang-toggle');
+            btn.textContent = currentLang === 'en' ? '中文' : 'EN';
+
+            document.querySelectorAll('[data-en][data-zh]').forEach(el => {
+                const text = el.getAttribute('data-' + currentLang);
+                // For elements that only contain text (no child elements besides inline)
+                // Use textContent for simple nodes, innerHTML for elements with & entities
+                el.innerHTML = text;
+            });
+        }
+    </script>
+</body>
+</html>
